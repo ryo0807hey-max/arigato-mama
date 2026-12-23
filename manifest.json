@@ -1,0 +1,13 @@
+{
+  "name": "ありがとう2万5千回（ママ用）",
+  "short_name": "ありがとう",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff6f6",
+  "theme_color": "#f7b6c2",
+  "icons": [
+    {"src": "icon.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}
+  ]
+}

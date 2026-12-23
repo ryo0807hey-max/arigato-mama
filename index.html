@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ありがとう">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f7b6c2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<title>ありがとう2万5千回（ママ用）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6f6,#1d1013);--field:light-dark(#f7b6c2,#3c1a22);--ink:light-dark(#2e1419,#fbe8ec);--sub:light-dark(#86505c,#d4a3ae);--acc:light-dark(#c2335a,#ff7d9c);--card:light-dark(#ffffff,#2c171c);--line:light-dark(#f3d3da,#4d2a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input{font-size:16px;min-height:44px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--card)}
+h2{font-size:20px;margin:0 0 10px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.note{font-size:14px;color:var(--sub);margin:8px 0 0}
+.sec{padding:22px 0;border-bottom:2px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#warn{display:none;background:light-dark(#fff1c2,#3a2c08);color:light-dark(#5a3d00,#ffe08a);border-radius:14px;padding:10px 12px;margin:10px 0 0;font-size:14px;font-weight:700}
+#warn.on{display:block}
+#hero{background:var(--field);padding:18px 0 26px}
+#hero h1{font-size:clamp(24px,6vw,34px);line-height:1.15;margin:4px 0 2px;font-weight:900;text-align:center}
+#hero .lead{text-align:center;color:light-dark(#6a2a38,#e8b6c1);margin:0 0 10px;font-size:14px}
+.ring{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .in{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+#total{font-size:clamp(44px,13vw,62px);font-weight:900;line-height:1;letter-spacing:-.02em}
+.ring small{display:block;color:var(--sub);font-size:14px;margin-top:4px}
+#pct{font-weight:700;color:var(--acc);font-size:18px}
+.tap{display:block;width:100%;margin:18px 0 10px;min-height:96px;border-radius:24px;background:var(--acc);color:#fff;font-size:30px;font-weight:900;box-shadow:0 6px 0 light-dark(#8a1c3a,#a83456);transition:transform .06s}
+.tap:active{transform:translateY(4px);box-shadow:0 2px 0 light-dark(#8a1c3a,#a83456)}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.row button{background:var(--card);font-weight:700;font-size:18px}
+#undo{color:var(--sub);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;text-align:center}
+.stats div{background:light-dark(#fff0f3,#2c171c);border-radius:14px;padding:8px 4px}
+.stats b{display:block;font-size:22px;line-height:1.2}
+.stats span{font-size:13px;color:var(--sub)}
+#status{text-align:center;font-size:13px;color:light-dark(#6a2a38,#d4a3ae);margin:10px 0 0;min-height:1.4em}
+
+.miles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.miles div{border-radius:10px;padding:6px 2px;text-align:center;font-size:13px;font-weight:700;background:var(--card);border:2px solid var(--line);color:var(--sub)}
+.miles div.on{background:var(--acc);border-color:var(--acc);color:#fff}
+
+.redo{display:grid;gap:8px}
+.redo button{background:var(--card);border:2px solid var(--acc);color:var(--acc);font-weight:700}
+#ask{display:none;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px}
+#ask.on{display:block}
+#ask p{margin:0 0 10px}
+#ask div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#yes{background:var(--acc)!important;color:#fff!important}
+#no{background:var(--line)!important;color:var(--ink)!important;border-color:var(--line)!important}
+
+.plan{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.plan label{font-weight:700}
+#pace{font-size:18px;margin:12px 0 0}
+#pace b{color:var(--acc);font-size:26px}
+
+.bulk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:8px;align-items:end}
+.bulk label{font-size:13px;color:var(--sub);display:grid;gap:2px}
+.bulk button,#copy{background:var(--ink);color:var(--bg);font-weight:700;padding:0 16px}
+
+.hist{display:grid;gap:6px}
+.hist div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px}
+.hist i{display:block;height:14px;border-radius:7px;background:var(--acc)}
+.hist b{text-align:end}
+</style>
+</head>
+<body>
+
+<section id="hero">
+ <div class="wrap">
+  <h1>ありがとう2万5千回</h1>
+  <p class="lead">言えたらタップ。1回ずつ、積み重ねる。</p>
+  <div class="ring" aria-label="達成率">
+   <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="light-dark(#fbd9e0,#4d2a33)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+   <div class="in"><div id="total">0</div><small>/ 25,000回</small><div id="pct">0%</div></div>
+  </div>
+  <button class="tap" id="tap">ありがとう ＋1</button>
+  <div class="row">
+   <button data-add="10">＋10</button>
+   <button data-add="50">＋50</button>
+   <button data-add="100">＋100</button>
+   <button id="undo">取り消し</button>
+  </div>
+  <div class="stats">
+   <div><b id="today">0</b><span>今日</span></div>
+   <div><b id="left">25,000</b><span>のこり</span></div>
+   <div><b id="tries">1</b><span>回目の挑戦</span></div>
+  </div>
+  <p id="status" aria-live="polite">読み込み中…</p>
+  <p id="warn" role="alert"></p>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap">
+  <h2>1,000回ごとの道のり</h2>
+  <div class="miles" id="miles"></div>
+  <p class="note" id="next"></p>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap">
+  <h2>0からやり直す</h2>
+  <div class="redo">
+   <button id="reset">ネガティブな言葉を言ったので、0にもどす</button>
+   <div id="ask" role="dialog" aria-label="確認">
+    <p id="askmsg">いまの数を0にもどします。よろしいですか？</p>
+    <div><button id="yes">0にもどす</button><button id="no">やめる</button></div>
+   </div>
+  </div>
+  <p class="note">0にしても、これまでの挑戦の最高記録は下に残ります。</p>
+  <p class="note" id="best"></p>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap">
+  <h2>いつまでに達成する？</h2>
+  <div class="plan">
+   <label for="goal">目標日</label>
+   <input type="date" id="goal">
+  </div>
+  <p id="pace"></p>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap">
+  <h2>まとめて記録・数を直す</h2>
+  <form class="bulk" id="bulk">
+   <label>日付<input type="date" id="bdate"></label>
+   <label>回数<input type="number" id="bnum" inputmode="numeric" step="1" placeholder="例 120"></label>
+   <button type="submit">足す</button>
+  </form>
+  <p class="note">指で数えた分や、前の日の分はここで足せます。消えてしまった分もここで戻せます。マイナスの数を入れると減らせます。</p>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap">
+  <h2>日ごとの記録</h2>
+  <div class="hist" id="hist"><p class="note">まだ記録がありません。</p></div>
+ </div>
+</section>
+
+<section class="sec" style="border:0">
+ <div class="wrap">
+  <h2>記録の控え</h2>
+  <button id="copy">今の記録をコピー</button>
+  <p class="note">ときどきコピーしてメモ帳などに貼っておくと安心です。もしもの時は「まとめて記録」で戻せます。</p>
+  <p class="note" id="copied" aria-live="polite"></p>
+ </div>
+</section>
+
+<section class="sec" style="border:0">
+ <div class="wrap">
+  <h2>はじめに（最初の1回だけ）</h2>
+  <p class="note">Safariでこのページを開き、下の共有ボタン（四角から矢印が出ているマーク）→「ホーム画面に追加」を押してください。次からはホーム画面の「ありがとう」アイコンから開くと、画面を閉じても数が残ります。ログインや登録はいりません。</p>
+ </div>
+</section>
+
+<script>
+{
+const GOAL=25000, LS='arigato25000-mama', $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('ja-JP');
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+let days={}, goal='', tries=1, best=0, undo=[], ok=true;
+const standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+function load(){try{const s=JSON.parse(localStorage.getItem(LS)||'{}');days=s.days||{};goal=s.goal||'';tries=s.tries||1;best=s.best||0}catch(e){ok=false}}
+function save(){
+  try{localStorage.setItem(LS,JSON.stringify({days,goal,tries,best,at:Date.now()}));ok=true}catch(e){ok=false}
+  $('warn').classList.toggle('on',!ok||!standalone);
+  $('warn').textContent=!ok?'このブラウザでは保存できません。Safariで開き直してください。':'ホーム画面に追加して、そこから開くと数がずっと残ります（下の「はじめに」を見てください）。';
+  $('status').textContent=ok?'このiPhoneの中に保存しました':'保存できませんでした';
+}
+const sum=()=>Object.values(days).reduce((s,v)=>s+v,0);
+function add(n,date){
+  date=date||today();
+  const cur=days[date]||0, nv=Math.max(0,cur+n);
+  if(nv===cur)return;
+  days[date]=nv; undo.push({date,n:nv-cur}); if(undo.length>200)undo.shift();
+  render(); save();
+}
+function render(){
+  const total=sum(), pct=Math.min(100,total/GOAL*100);
+  $('total').textContent=fmt(total);
+  $('pct').textContent=(pct<10?pct.toFixed(1):Math.floor(pct))+'%';
+  $('arc').setAttribute('stroke-dashoffset',(326.7*(1-pct/100)).toFixed(1));
+  $('today').textContent=fmt(days[today()]||0);
+  $('left').textContent=fmt(Math.max(0,GOAL-total));
+  $('tries').textContent=tries;
+  $('undo').disabled=!undo.length; $('undo').style.opacity=undo.length?1:.5;
+  $('miles').innerHTML=Array.from({length:25},(_,i)=>`<div class="${total>=(i+1)*1000?'on':''}">${i+1}千</div>`).join('');
+  $('next').textContent= total>=GOAL?'達成おめでとうございます！2万5千回のありがとう。':`次の${fmt(Math.floor(total/1000+1)*1000)}回まで、あと${fmt(1000-total%1000)}回`;
+  $('best').textContent= best?`これまでの最高記録：${fmt(best)}回`:'';
+  const rem=Math.max(0,GOAL-total);
+  if(goal){
+    const d=Math.round((new Date(goal+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5)+1;
+    $('pace').innerHTML= rem===0?'達成済みです。': d<=0?'目標日を過ぎています。新しい日を選んでください。':`のこり<b>${d}</b>日 → 1日 <b>${fmt(Math.ceil(rem/d))}</b>回`;
+  }else $('pace').textContent='目標日を選ぶと、1日あたりの目安が出ます。';
+  const ks=Object.keys(days).filter(k=>days[k]>0).sort().reverse().slice(0,60);
+  const mx=Math.max(1,...ks.map(k=>days[k]));
+  $('hist').innerHTML= ks.length? ks.map(k=>{const [y,m,d]=k.split('-');const w='日月火水木金土'[new Date(+y,m-1,+d).getDay()];return `<div><span>${+m}/${+d}（${w}）</span><i style="width:${days[k]/mx*100}%"></i><b>${fmt(days[k])}</b></div>`}).join('') : '<p class="note">まだ記録がありません。</p>';
+}
+$('tap').addEventListener('click',()=>add(1));
+document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>add(+b.dataset.add)));
+$('undo').addEventListener('click',()=>{const u=undo.pop();if(!u)return;days[u.date]=Math.max(0,(days[u.date]||0)-u.n);render();save()});
+$('reset').addEventListener('click',()=>{$('askmsg').textContent=`いまの${fmt(sum())}回を0にもどします。よろしいですか？`;$('ask').classList.add('on');$('no').focus()});
+$('no').addEventListener('click',()=>{$('ask').classList.remove('on');$('reset').focus()});
+$('yes').addEventListener('click',()=>{best=Math.max(best,sum());days={};undo=[];tries++;$('ask').classList.remove('on');render();save();$('status').textContent=`0にもどしました。${tries}回目の挑戦スタート`});
+$('bdate').value=today();
+$('bulk').addEventListener('submit',e=>{e.preventDefault();const n=parseInt($('bnum').value,10);if(!n)return;const d=$('bdate').value||today();add(n,d);$('bnum').value='';$('status').textContent=`${d.slice(5).replace('-','/')}に${n>0?'＋':''}${fmt(n)}回を記録しました`});
+$('goal').addEventListener('change',()=>{goal=$('goal').value;render();save()});
+$('copy').addEventListener('click',async()=>{
+  const ks=Object.keys(days).filter(k=>days[k]>0).sort();
+  const txt=`ありがとう2万5千回（${today()}時点）\n合計 ${fmt(sum())}回／${tries}回目の挑戦／最高 ${fmt(Math.max(best,sum()))}回\n`+ks.map(k=>`${k} ${days[k]}回`).join('\n');
+  try{await navigator.clipboard.writeText(txt);$('copied').textContent='コピーしました。メモ帳などに貼っておいてください。'}
+  catch(e){$('copied').textContent='コピーできませんでした。合計 '+fmt(sum())+'回 を書き留めておいてください。'}
+});
+// 日付が変わったまま開きっぱなしでも「今日」を正しく
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){load();render()}});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+load(); $('goal').value=goal; render(); save(); $('status').textContent=ok?'このiPhoneの中に保存しています':'保存できません';
+}
+</script>
+</body>
+</html>
